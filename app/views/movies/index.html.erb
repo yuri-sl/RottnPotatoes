@@ -7,6 +7,24 @@
     link_to label + icon, movies_path(sort_by: column, sort_order: next_order), id: id
   end
 %>
+<!--Filtro Rating -->
+<%= form_with url: movies_path, method: :get, local: true do |f| %>
+  <fieldset>
+    <legend>Filtrar por classificação:</legend>
+    <% @ratings.each do |rating| %>
+      <label>
+        <%= check_box_tag "ratings[#{rating}]",
+                          rating,
+                          @selected_ratings.include?(rating),
+                          id: nil %>
+        <%= rating %>
+      </label>
+    <% end %>
+  </fieldset>
+  <%= f.hidden_field :sort_by,    value: @sort_by %>
+  <%= f.hidden_field :sort_order, value: @sort_order %>
+  <%= f.submit "Refresh" %>
+<% end %>
 
 <table>
   <thead>
@@ -41,7 +59,6 @@
 <div class="btn-action">
   <%= link_to "Novo Filme", movies_add_path %>
 </div>
-
 
 <h2>Search TMDb for a movie</h2>
 

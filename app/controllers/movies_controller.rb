@@ -1,18 +1,28 @@
 class MoviesController < ApplicationController
   before_action :set_movie, only: %i[ show edit update destroy ]
 
+  RATINGS = %w[G PG PG-13 R].freeze
+
   def index
-    sort_by = params[:sort_by]
+    sort_by    = params[:sort_by]
     sort_order = params[:sort_order] == 'desc' ? 'desc' : 'asc'
 
-    if sort_by.in?(['title', 'release_date'])
-      @movies = Movie.order("LOWER(#{sort_by}) #{sort_order}")
+    # Filtro por rating — se nenhum checkbox vier, mostra todos
+    if params[:ratings].present?
+      selected = params[:ratings].keys
+      @movies  = Movie.where(rating: selected)
     else
       @movies = Movie.all
     end
 
-    @sort_by = sort_by
+    if sort_by.in?(['title', 'release_date'])
+      @movies = @movies.order("LOWER(#{sort_by}) #{sort_order}")
+    end
+
+    @sort_by    = sort_by
     @sort_order = sort_order
+    @ratings    = RATINGS
+    @selected_ratings = params[:ratings]&.keys || RATINGS
   end
 
   def show
@@ -48,9 +58,8 @@ class MoviesController < ApplicationController
     redirect_to movies_path, notice: "Filme deletado com sucesso!"
   end
 
-  # NOVO - action de busca no TMDb
   def search_tmdb
-    query = params[:query]
+    query   = params[:query]
     results = Movie.find_in_tmdb(query)
 
     if results.blank?
