@@ -1,5 +1,5 @@
 class MoviesController < ApplicationController
-  before_action :set_movie, only: %i[ show edit update destroy ]
+  before_action :set_movie, only: %i[ show edit update destroy same_director ]
 
   RATINGS = %w[G PG PG-13 R].freeze
 
@@ -47,7 +47,7 @@ class MoviesController < ApplicationController
 
   def update
     if @movie.update(movie_params)
-      redirect_to movies_path, notice: "Filme atualizado com sucesso"
+      redirect_to movie_path(@movie), notice: "Filme atualizado com sucesso"
     else
       render :edit, status: :unprocessable_entity
     end
@@ -56,6 +56,15 @@ class MoviesController < ApplicationController
   def destroy
     @movie.destroy!
     redirect_to movies_path, notice: "Filme deletado com sucesso!"
+  end
+
+  def same_director
+    if @movie.director.blank?
+      flash[:alert] = "'#{@movie.title}' does not have director info."
+      redirect_to movies_path
+    else
+      @movies = Movie.with_same_director(@movie)
+    end
   end
 
   def search_tmdb
@@ -75,6 +84,6 @@ class MoviesController < ApplicationController
   end
 
   def movie_params
-    params.expect(movie: [ :title, :rating, :release_date ])
+    params.expect(movie: [ :title, :rating, :release_date, :director ])
   end
 end

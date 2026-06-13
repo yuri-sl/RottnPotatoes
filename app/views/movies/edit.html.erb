@@ -17,6 +17,11 @@
     <%= f.select :rating, ["G", "PG", "PG-13", "R", "NC-17"] %>
   </div>
 
+  <div>
+    <%= f.label :director, "Diretor" %>
+    <%= f.text_field :director %>
+  </div>
+
   <%= f.submit "Salvar alterações", class: "btn-action" %>
 <% end %>
 <div class="btn-action">

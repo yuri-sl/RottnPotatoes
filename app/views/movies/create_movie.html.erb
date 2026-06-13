@@ -17,6 +17,11 @@
     <%= f.select :rating, ["G","PG","PG-13","R","NC-17"], {}, name: "movie[rating]" %>
   </div>
 
+  <div>
+    <%= f.label :director, "Diretor" %>
+    <%= f.text_field :director, name: "movie[director]" %>
+  </div>
+
   <%= f.submit "Adicionar filme" %>
   <div class="btn-action">
     <%= link_to "Voltar", movies_path %>

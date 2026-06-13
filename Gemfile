@@ -59,5 +59,7 @@ group :development, :test do
     gem 'database_cleaner-active_record'
     gem 'capybara'
     gem 'rspec-rails'
+    gem 'rails-controller-testing'
+    gem 'simplecov', require: false
   end
 end

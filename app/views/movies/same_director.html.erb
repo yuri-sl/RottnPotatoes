@@ -1,0 +1,27 @@
+<h2>Movies With Same Director as '<%= @movie.title %>'</h2>
+<p><strong>Director:</strong> <%= @movie.director %></p>
+
+<% if @movies.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Rating</th>
+        <th>Release Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @movies.each do |movie| %>
+        <tr>
+          <td><%= link_to movie.title, movie_path(movie) %></td>
+          <td><%= movie.rating %></td>
+          <td><%= movie.release_date.strftime("%d/%m/%Y") %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No other movies found with the same director.</p>
+<% end %>
+
+<%= link_to "Voltar", movies_path, class: "btn-action" %>

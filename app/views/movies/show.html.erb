@@ -4,9 +4,11 @@
   <p><strong>Título:</strong> <%= @movie.title %></p>
   <p><strong>Classificação:</strong> <%= @movie.rating %></p>
   <p><strong>Data de Lançamento:</strong> <%= @movie.release_date.strftime("%d/%m/%Y") %></p>
+  <p><strong>Diretor:</strong> <%= @movie.director.blank? ? '(desconhecido)' : @movie.director %></p>
 </div>
 
 <div class="card-actions">
+  <%= link_to "Find Movies With Same Director", same_director_movie_path(@movie), class: "btn-action" %>
   <%= link_to "Editar", edit_movie_path(@movie), class: "btn-action" %>
   <%= link_to "Voltar", movies_path, class: "btn-action" %>
 </div>
